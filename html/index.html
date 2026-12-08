@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hinge Wipe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #161618;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.58);
+        --page-soft: rgba(243, 241, 236, 0.38);
+        --page-line: rgba(243, 241, 236, 0.28);
+        --page-chip: #2a2a2e;
+        --page-accent: #c8c5be;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        height: 100%;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .site {
+        position: relative;
+        min-height: 100vh;
+        isolation: isolate;
+      }
+
+      .site-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: clamp(1.15rem, 3vh, 1.75rem) clamp(1.25rem, 5.2vw, 6.25rem);
+        transform: translateY(-120%);
+        will-change: transform;
+      }
+
+      .is-revealed .site-header {
+        transform: none;
+        transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--page-fg);
+        text-decoration: none;
+      }
+
+      .brand__mark {
+        display: block;
+        width: 28px;
+        height: 26px;
+      }
+
+      .brand__layer--back {
+        fill: #414245;
+      }
+
+      .brand__layer--mid {
+        fill: #77797f;
+      }
+
+      .brand__layer--front {
+        fill: #caced6;
+      }
+
+      .brand__name {
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .brand__name-muted {
+        color: var(--page-muted);
+      }
+
+      .site-nav {
+        display: inline-flex;
+        gap: 1.5rem;
+      }
+
+      .site-nav a {
+        color: var(--page-soft);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        color: var(--page-fg);
+        outline: none;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 2;
+        padding: clamp(110px, 9.9vw, 190px) clamp(1.25rem, 5.2vw, 6.25rem)
+          clamp(50px, 4.95vw, 95px);
+        overflow: hidden;
+      }
+
+      .hero__container {
+        max-width: 2200px;
+        margin: 0 auto;
+      }
+
+      .hero__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: clamp(16px, 1.56vw, 30px);
+      }
+
+      .hero__title {
+        margin: 0;
+        flex: 0 0 auto;
+        font-size: clamp(52px, 10.3vw, 198px);
+        font-weight: 600;
+        line-height: 0.93;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        color: var(--page-fg);
+        white-space: nowrap;
+      }
+
+      .hero__intro {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(8px, 0.78vw, 15px);
+        flex: 0 1 auto;
+        max-width: clamp(300px, 35vw, 678px);
+        padding-bottom: clamp(14px, 1.5vw, 28px);
+        font-size: clamp(13px, 1.25vw, 24px);
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        color: var(--page-fg);
+      }
+
+      .hero__intro p {
+        margin: 0;
+        max-width: 28rem;
+      }
+
+      .hero__intro-icon {
+        flex: 0 0 auto;
+        width: clamp(16px, 1.6vw, 31px);
+        margin-top: clamp(4px, 0.4vw, 8px);
+        line-height: 0;
+        color: var(--page-fg);
+      }
+
+      .hero__intro-icon svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .hero__accent {
+        color: var(--page-accent);
+      }
+
+      .hero__left {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(12px, 1.1vw, 21px);
+        width: clamp(210px, 16.3vw, 313px);
+        padding-bottom: clamp(18px, 2.25vw, 43px);
+      }
+
+      .hero__kicker {
+        margin: 0;
+        font-size: clamp(14px, 1.25vw, 24px);
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        color: var(--page-fg);
+      }
+
+      .hero__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        width: 100%;
+        max-width: clamp(200px, 15.9vw, 305px);
+        padding: clamp(10px, 0.73vw, 14px) clamp(16px, 1.4vw, 27px);
+        background: var(--page-chip);
+        color: var(--page-fg);
+        font-size: clamp(12px, 0.83vw, 16px);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        line-height: 1;
+      }
+
+      .hero__btn:hover,
+      .hero__btn:focus-visible {
+        background: #3a3a40;
+        outline: none;
+      }
+
+      .hero__btn svg {
+        flex-shrink: 0;
+      }
+
+      .hero__thumbs {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 0.94vw, 18px);
+        flex: 0 0 auto;
+      }
+
+      .hero__thumb {
+        width: clamp(86px, 7.55vw, 145px);
+        height: clamp(60px, 5.2vw, 100px);
+        overflow: hidden;
+        background: #1e1e22;
+        flex: 0 0 auto;
+      }
+
+      .hero__thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.05);
+      }
+
+      .hero__divider {
+        position: relative;
+        width: clamp(360px, 58.6vw, 1124px);
+        max-width: 100%;
+        margin-top: clamp(14px, 1.5vw, 29px);
+        height: 4px;
+      }
+
+      .hero__divider-line {
+        position: absolute;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--page-line);
+        transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .hero__divider-line:nth-child(1) {
+        top: 0;
+      }
+
+      .hero__divider-line:nth-child(2) {
+        top: 4px;
+        transition-delay: 0.12s;
+      }
+
+      .is-revealed .hero__divider-line {
+        width: 100%;
+      }
+
+      .hero__row--bottom {
+        align-items: flex-end;
+        margin-top: clamp(60px, 6.15vw, 118px);
+      }
+
+      .hero__partners {
+        flex: 0 1 auto;
+        max-width: clamp(360px, 41.5vw, 797px);
+      }
+
+      .hero__brands-title {
+        margin: 0 0 clamp(16px, 1.4vw, 27px);
+        font-size: clamp(10px, 0.83vw, 16px);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        text-decoration: underline;
+        color: var(--page-muted);
+      }
+
+      .hero__brands-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(14px, 1.56vw, 30px) clamp(24px, 2.7vw, 52px);
+        align-items: center;
+      }
+
+      .hero__brand {
+        margin: 0;
+        font-size: clamp(0.85rem, 1.1vw, 1.15rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+      }
+
+      .hero__services-wrap {
+        flex: 0 1 auto;
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(22px, 2.65vw, 51px);
+        width: min(100%, 50%);
+      }
+
+      .hero__star {
+        flex: 0 0 auto;
+        width: clamp(48px, 5.16vw, 99px);
+        height: clamp(48px, 5.16vw, 99px);
+        color: var(--page-soft);
+        animation: hero-spin 18s linear infinite;
+      }
+
+      .hero__services {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: clamp(280px, 24.1vw, 462px);
+      }
+
+      .hero__service {
+        display: block;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgba(243, 241, 236, 0.18);
+        color: var(--page-fg);
+        font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .hero__service:hover,
+      .hero__service:focus-visible {
+        color: var(--page-accent);
+        outline: none;
+      }
+
+      .enter {
+        opacity: 0;
+        transform: translate3d(0, 1.1rem, 0);
+        transition:
+          opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+
+      .is-revealed .enter {
+        opacity: 1;
+        transform: none;
+      }
+
+      .is-revealed .hero__row--top .enter:nth-child(1) {
+        transition-delay: 0.05s;
+      }
+
+      .is-revealed .hero__row--top .enter:nth-child(2) {
+        transition-delay: 0.12s;
+      }
+
+      .is-revealed .hero__row--middle .enter:nth-child(1) {
+        transition-delay: 0.16s;
+      }
+
+      .is-revealed .hero__row--middle .enter:nth-child(2) {
+        transition-delay: 0.22s;
+      }
+
+      .is-revealed .hero__row--middle .enter:nth-child(3) {
+        transition-delay: 0.28s;
+      }
+
+      .is-revealed .hero__row--bottom .enter:nth-child(1) {
+        transition-delay: 0.34s;
+      }
+
+      .is-revealed .hero__row--bottom .enter:nth-child(2) {
+        transition-delay: 0.4s;
+      }
+
+      @keyframes hero-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .replay {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 30;
+        margin: 0;
+        padding: 0.65rem 1rem;
+        border: 1px solid rgba(243, 241, 236, 0.12);
+        background: transparent;
+        color: var(--page-muted);
+        font: inherit;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .replay:hover,
+      .replay:focus-visible {
+        color: var(--page-fg);
+        border-color: rgba(243, 241, 236, 0.35);
+        outline: none;
+      }
+
+      @media (max-width: 991px) {
+        .hero__row {
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 30px;
+        }
+
+        .hero__title {
+          font-size: clamp(64px, 13vw, 120px);
+        }
+
+        .hero__title--agency {
+          order: -1;
+        }
+
+        .hero__intro {
+          max-width: 100%;
+          flex-basis: 100%;
+          padding-bottom: 0;
+          font-size: 16px;
+        }
+
+        .hero__left {
+          width: 100%;
+          max-width: 420px;
+          padding-bottom: 0;
+        }
+
+        .hero__thumbs {
+          width: 100%;
+          flex-basis: 100%;
+        }
+
+        .hero__thumb {
+          flex: 1 1 0;
+          width: auto;
+          height: auto;
+          aspect-ratio: 145 / 100;
+        }
+
+        .hero__divider {
+          width: 100%;
+          margin-top: 40px;
+        }
+
+        .hero__row--bottom {
+          margin-top: 50px;
+          gap: 40px;
+        }
+
+        .hero__partners,
+        .hero__services-wrap {
+          max-width: 100%;
+          flex-basis: 100%;
+          width: 100%;
+        }
+
+        .hero__services {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 574px) {
+        .hero__title {
+          font-size: clamp(44px, 18vw, 84px);
+        }
+
+        .hero__star {
+          display: none;
+        }
+
+        .site-nav a:not(:last-child) {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site-header,
+        .enter,
+        .hero__divider-line {
+          opacity: 1;
+          transform: none;
+          transition: none;
+          width: 100%;
+        }
+
+        .hero__star {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site" id="page">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Studio">
+          <svg
+            class="brand__mark"
+            width="30"
+            height="28"
+            viewBox="0 0 32 30"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              class="brand__layer brand__layer--back"
+              d="M14.4225 2.4081C14.4225 0.922002 16.2998 -0.007016 17.8021 0.735619L30.8726 7.19658C31.5702 7.54139 31.9999 8.179 31.9999 8.86905V21.6692C31.9999 23.1387 30.1604 24.0696 28.6585 23.3601L15.5881 17.1864C14.869 16.8467 14.4225 16.1989 14.4225 15.4954V2.4081Z"
+            />
+            <path
+              class="brand__layer brand__layer--mid"
+              d="M7.2113 5.11125C7.2113 3.62514 9.08862 2.69611 10.591 3.43874L23.6614 9.8997C24.359 10.2445 24.7888 10.8821 24.7888 11.5722V24.3723C24.7888 25.8418 22.9492 26.7727 21.4473 26.0633L8.37687 19.8895C7.65786 19.5499 7.2113 18.9021 7.2113 18.1986V5.11125Z"
+            />
+            <path
+              class="brand__layer brand__layer--front"
+              d="M0 8.5869C0 7.1008 1.87731 6.17175 3.37965 6.91439L16.4501 13.3754C17.1477 13.7202 17.5775 14.3578 17.5775 15.0478V27.848C17.5775 29.3175 15.7379 30.2484 14.236 29.5389L1.16557 23.3652C0.446542 23.0255 0 22.3777 0 21.6742V8.5869Z"
+            />
+          </svg>
+          <span class="brand__name"
+            >Studio<span class="brand__name-muted"> North</span></span
+          >
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#">Work</a>
+          <a href="#">Studio</a>
+          <a href="#">Contact</a>
+        </nav>
+      </header>
+
+      <main class="hero">
+        <div class="hero__container">
+          <div class="hero__row hero__row--top">
+            <h1 class="hero__title enter">Motion</h1>
+            <div class="hero__intro enter">
+              <span class="hero__intro-icon" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="17"
+                  viewBox="0 0 27 20"
+                  fill="none"
+                >
+                  <path
+                    d="M13.3203 20C5.9637 20 0 15.5228 0 10C0 4.47715 5.9637 0 13.3203 0C20.6769 0 26.6406 4.47715 26.6406 10C26.6406 15.5228 20.6769 20 13.3203 20ZM10.27 17.6674C8.98779 15.6259 8.20174 13.3742 8.02857 11H2.7465C3.27413 14.1765 6.28238 16.7747 10.27 17.6674ZM10.6971 11C10.8975 13.4388 11.8255 15.7297 13.3203 17.752C14.8151 15.7297 15.7431 13.4388 15.9435 11H10.6971ZM23.8941 11H18.6121C18.4389 13.3742 17.6529 15.6259 16.3707 17.6674C20.3582 16.7747 23.3665 14.1765 23.8941 11ZM2.7465 9H8.02857C8.20174 6.62577 8.98779 4.37407 10.27 2.33256C6.28238 3.22533 3.27413 5.8235 2.7465 9ZM10.6971 9H15.9435C15.7431 6.56122 14.8151 4.27025 13.3203 2.24799C11.8255 4.27025 10.8975 6.56122 10.6971 9ZM16.3707 2.33256C17.6529 4.37407 18.4389 6.62577 18.6121 9H23.8941C23.3665 5.8235 20.3582 3.22533 16.3707 2.33256Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              <p>
+                A remote studio crafting
+                <span class="hero__accent">page intros</span>
+                that open cleanly, then leave the product in focus.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero__row hero__row--middle">
+            <div class="hero__left enter">
+              <p class="hero__kicker">
+                <span class="hero__accent">Intro</span> systems<br />
+                for <span class="hero__accent">product</span> brands
+              </p>
+              <a class="hero__btn" href="#">
+                Explore all work
+                <svg
+                  width="11"
+                  height="11"
+                  viewBox="0 0 11 11"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0.22 9.41a.75.75 0 0 0 1.06 1.06L0.22 9.41ZM10.69.75A.75.75 0 0 0 9.94 0H3.19a.75.75 0 0 0 0 1.5h6V7.5a.75.75 0 0 0 1.5 0V.75ZM.75 9.94l.53.53L10.47 1.28 9.94.75l-.53-.53L.22 9.41.75 9.94Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </a>
+            </div>
+            <h2 class="hero__title hero__title--agency enter">Craft</h2>
+            <div class="hero__thumbs enter" aria-hidden="true">
+              <div class="hero__thumb">
+                <img src="./assets/img-1.webp" alt="" width="145" height="100" />
+              </div>
+              <div class="hero__thumb">
+                <img src="./assets/img-2.webp" alt="" width="145" height="100" />
+              </div>
+              <div class="hero__thumb">
+                <img src="./assets/img-3.webp" alt="" width="145" height="100" />
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__divider" aria-hidden="true">
+            <span class="hero__divider-line"></span>
+            <span class="hero__divider-line"></span>
+          </div>
+
+          <div class="hero__row hero__row--bottom">
+            <div class="hero__partners enter">
+              <p class="hero__brands-title">Trusted by</p>
+              <div class="hero__brands-list">
+                <p class="hero__brand">Atlas</p>
+                <p class="hero__brand">North</p>
+                <p class="hero__brand">Forge</p>
+                <p class="hero__brand">Field</p>
+                <p class="hero__brand">Harbor</p>
+                <p class="hero__brand">Kinetic</p>
+              </div>
+            </div>
+            <div class="hero__services-wrap enter">
+              <svg
+                class="hero__star"
+                viewBox="0 0 57 57"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.43 53.66C16.01 44.92 21.81 40.55 28.5 40.55s12.49 4.37 24.07 13.11L57 57l-3.34-4.43C44.92 40.99 40.55 35.19 40.55 28.5s4.37-12.49 13.11-24.07L57 0l-4.43 3.34C40.99 12.08 35.19 16.45 28.5 16.45S16.01 12.08 4.43 3.34L0 0l3.34 4.43C12.08 16.01 16.45 21.81 16.45 28.5S12.08 40.99 3.34 52.57L0 57l4.43-3.34Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <div class="hero__services">
+                <a class="hero__service" href="#">Page intros</a>
+                <a class="hero__service" href="#">Brand motion</a>
+                <a class="hero__service" href="#">Product demos</a>
+                <a class="hero__service" href="#">Launch kits</a>
+                <a class="hero__service" href="#">Identity systems</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="loader-host"></div>
+    <button type="button" class="replay" id="replay">Replay</button>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="./hinge-wipe.js"></script>
+    <script>
+      const page = document.getElementById("page");
+
+      function revealPage() {
+        page?.classList.add("is-revealed");
+      }
+
+      function hidePage() {
+        page?.classList.remove("is-revealed");
+      }
+
+      const api = createHingeWipe("#loader-host", {
+        oncePerSession: false,
+        imageRoot: "#page",
+        minDuration: 3400,
+        maxWait: 4200,
+        coverColor: "#0b0b0c",
+        blockColor: "#f3f1ec",
+        textColor: "#f3f1ec",
+        label: "Loading",
+        onComplete: revealPage,
+      });
+
+      document.getElementById("replay")?.addEventListener("click", () => {
+        hidePage();
+        api.replay();
+      });
+    </script>
+  </body>
+</html>

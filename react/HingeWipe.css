@@ -1,0 +1,115 @@
+/**
+ * AnimateBox.dev — Hinge Wipe
+ * https://animatebox.dev
+ *
+ * Nested hinge blocks + conic-mask cover exit.
+ * Theme via --ab-hw-* or factory options. Solid backgrounds only.
+ */
+
+.ab-hinge-wipe {
+  --ab-hw-bg: #0b0b0c;
+  --ab-hw-block: #f3f1ec;
+  --ab-hw-fg: #f3f1ec;
+  --ab-hw-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-hw-block-size: 16px;
+  --ab-hw-gap: 2px;
+  --ab-hw-count: 4;
+  --ab-hw-wipe: 0deg;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  overflow: hidden;
+  background: var(--ab-hw-bg);
+  color: var(--ab-hw-fg);
+  font-family: var(--ab-hw-font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+  -webkit-mask: conic-gradient(
+    from 0deg at 0% 100%,
+    transparent var(--ab-hw-wipe),
+    #000 var(--ab-hw-wipe)
+  );
+  mask: conic-gradient(
+    from 0deg at 0% 100%,
+    transparent var(--ab-hw-wipe),
+    #000 var(--ab-hw-wipe)
+  );
+  will-change: --ab-hw-wipe;
+}
+
+.ab-hinge-wipe__stack {
+  position: relative;
+  width: calc(
+    var(--ab-hw-block-size) * var(--ab-hw-count) + var(--ab-hw-gap) *
+      (var(--ab-hw-count) - 1)
+  );
+  height: var(--ab-hw-block-size);
+  overflow: visible;
+}
+
+.ab-hinge-wipe__block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ab-hw-block-size);
+  height: var(--ab-hw-block-size);
+  background: var(--ab-hw-block);
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.ab-hinge-wipe__block .ab-hinge-wipe__block {
+  left: calc(100% + var(--ab-hw-gap));
+}
+
+.ab-hinge-wipe__label {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  font-weight: 550;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ab-hw-fg);
+  will-change: opacity;
+}
+
+.ab-hinge-wipe__char {
+  display: inline-block;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.ab-hinge-wipe__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ab-hinge-wipe.is-snap,
+.ab-hinge-wipe.is-snap * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-hinge-wipe:not([data-force-motion]) {
+    transition: opacity 0.4s ease;
+  }
+
+  .ab-hinge-wipe:not([data-force-motion]).is-fading {
+    opacity: 0;
+  }
+}
